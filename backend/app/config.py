@@ -11,5 +11,9 @@ class Settings(BaseSettings):
     max_upload_mb: int = 200
     allowed_extensions: tuple[str, ...] = (".evtx", ".log", ".txt")
 
+    # Auth. SECRET_KEY must be overridden in .env for anything beyond local dev.
+    secret_key: str = "dev-only-insecure-key-change-me-in-env"
+    access_token_minutes: int = 60
+
 
 settings = Settings()
