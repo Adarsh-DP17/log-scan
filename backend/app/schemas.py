@@ -1,6 +1,9 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+Role = Literal["analyst", "investigator", "admin"]
 
 
 class CaseCreate(BaseModel):
@@ -14,6 +17,7 @@ class CaseOut(BaseModel):
     name: str
     description: str | None
     created_at: datetime
+    created_by: str | None
 
 
 class EvidenceOut(BaseModel):
@@ -25,6 +29,7 @@ class EvidenceOut(BaseModel):
     sha256: str
     log_type: str
     uploaded_at: datetime
+    uploaded_by: str | None
     status: str
     error: str | None
     event_count: int
@@ -73,3 +78,63 @@ class EventPage(BaseModel):
     limit: int
     offset: int
     items: list[EventOut]
+
+
+# ---------- Phase 2: auth, users, audit, provenance ----------
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    role: str
+
+
+class UserCreate(BaseModel):
+    username: str = Field(min_length=3, max_length=100, pattern=r"^[A-Za-z0-9_.-]+$")
+    password: str = Field(min_length=10, max_length=128)
+    role: Role
+
+
+class UserUpdate(BaseModel):
+    role: Role | None = None
+    is_active: bool | None = None
+    password: str | None = Field(None, min_length=10, max_length=128)
+
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_id: str
+    username: str
+    role: str
+    is_active: bool
+    created_at: datetime
+
+
+class AuditOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    audit_id: int
+    at: datetime
+    user_id: str | None
+    username: str | None
+    action: str
+    resource_type: str | None
+    resource_id: str | None
+    case_id: str | None
+    client_ip: str | None
+    success: bool
+    details: dict | None
+
+
+class AuditPage(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    items: list[AuditOut]
+
+
+class ProcessingStepOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    step_id: int
+    step: str
+    at: datetime
+    actor_id: str | None
+    details: dict | None
