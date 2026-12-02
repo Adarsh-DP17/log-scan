@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, BigInteger, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -16,6 +16,17 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+class User(Base):
+    __tablename__ = "users"
+
+    user_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    username: Mapped[str] = mapped_column(String(100), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(100))
+    role: Mapped[str] = mapped_column(String(20))  # admin | investigator | analyst
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class Case(Base):
     __tablename__ = "cases"
 
@@ -23,6 +34,7 @@ class Case(Base):
     name: Mapped[str] = mapped_column(String(200))
     description: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("users.user_id"))
 
     evidence: Mapped[list["Evidence"]] = relationship(back_populates="case", cascade="all, delete-orphan")
 
@@ -38,6 +50,7 @@ class Evidence(Base):
     sha256: Mapped[str] = mapped_column(String(64), index=True)
     log_type: Mapped[str] = mapped_column(String(50))
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    uploaded_by: Mapped[str | None] = mapped_column(ForeignKey("users.user_id"))
     # pending -> processing -> parsed | failed
     status: Mapped[str] = mapped_column(String(20), default="pending")
     error: Mapped[str | None] = mapped_column(Text)
@@ -77,3 +90,34 @@ class Event(Base):
 
     parser_name: Mapped[str] = mapped_column(String(50))
     parser_version: Mapped[str] = mapped_column(String(20))
+
+
+class ProcessingStep(Base):
+    """Provenance: every thing that happened to one evidence file, in order."""
+
+    __tablename__ = "processing_steps"
+
+    step_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    evidence_id: Mapped[str] = mapped_column(ForeignKey("evidence.evidence_id"), index=True)
+    step: Mapped[str] = mapped_column(String(30))  # uploaded | parse_started | parse_completed | parse_failed | verified
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    actor_id: Mapped[str | None] = mapped_column(ForeignKey("users.user_id"))  # None = system
+    details: Mapped[dict | None] = mapped_column(JSON)
+
+
+class AuditLog(Base):
+    """Append-only record of user actions. Never updated or deleted (enforced by a DB trigger on Postgres)."""
+
+    __tablename__ = "audit_log"
+
+    audit_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, index=True)
+    user_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    username: Mapped[str | None] = mapped_column(String(100))  # copied so the log stays readable if a user is renamed
+    action: Mapped[str] = mapped_column(String(50), index=True)
+    resource_type: Mapped[str | None] = mapped_column(String(30))
+    resource_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    case_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    client_ip: Mapped[str | None] = mapped_column(String(45))
+    success: Mapped[bool] = mapped_column(Boolean, default=True)
+    details: Mapped[dict | None] = mapped_column(JSON)

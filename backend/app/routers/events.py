@@ -1,11 +1,13 @@
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
+from ..auth import require_role
 from ..database import get_db
+from ..services import audit
 
 router = APIRouter(tags=["events"])
 
@@ -13,6 +15,7 @@ router = APIRouter(tags=["events"])
 @router.get("/cases/{case_id}/events", response_model=schemas.EventPage)
 def search_events(
     case_id: str,
+    request: Request,
     start: datetime | None = Query(None, description="ISO time, inclusive"),
     end: datetime | None = Query(None, description="ISO time, inclusive"),
     host: str | None = None,
@@ -27,6 +30,7 @@ def search_events(
     limit: int = Query(100, ge=1, le=1000),
     offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
+    current: models.User = Depends(require_role("analyst")),
 ):
     if not db.get(models.Case, case_id):
         raise HTTPException(404, "Case not found")
@@ -55,11 +59,14 @@ def search_events(
         select(E).where(*filters).order_by(E.timestamp_utc.asc().nulls_last(), E.raw_record_reference)
         .limit(limit).offset(offset)
     ).all()
+    used = {k: v for k, v in request.query_params.items() if k not in ("limit", "offset")}
+    audit.record(db, "event_search", user=current, request=request, case_id=case_id,
+                 details={"filters": used, "results": total})
     return schemas.EventPage(total=total, limit=limit, offset=offset, items=items)
 
 
 @router.get("/cases/{case_id}/events/facets")
-def event_facets(case_id: str, db: Session = Depends(get_db)):
+def event_facets(case_id: str, db: Session = Depends(get_db), _: models.User = Depends(require_role("analyst"))):
     """Distinct values + counts for the filter dropdowns."""
     E = models.Event
     out = {}
@@ -73,8 +80,11 @@ def event_facets(case_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/events/{event_id}", response_model=schemas.EventDetail)
-def get_event(event_id: str, db: Session = Depends(get_db)):
+def get_event(event_id: str, request: Request, db: Session = Depends(get_db),
+              user: models.User = Depends(require_role("analyst"))):
     ev = db.get(models.Event, event_id)
     if not ev:
         raise HTTPException(404, "Event not found")
+    audit.record(db, "event_view", user=user, request=request, resource_type="event",
+                 resource_id=event_id, case_id=ev.case_id)
     return ev
