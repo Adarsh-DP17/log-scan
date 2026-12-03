@@ -123,7 +123,9 @@ def get_finding(finding_id: str, request: Request, db: Session = Depends(get_db)
     E, FE = models.Event, models.FindingEvent
     rows = db.execute(
         select(E, FE.role).join(FE, FE.event_id == E.event_id).where(FE.finding_id == finding_id)
-        .order_by(E.timestamp_utc.asc().nulls_last(), E.raw_record_reference).limit(MAX_EVENTS_SHOWN)
+        # the events that fired the rule first, then the rest oldest first
+        .order_by(sql_case((FE.role == "trigger", 0), else_=1), E.timestamp_utc.asc().nulls_last(),
+                  E.raw_record_reference).limit(MAX_EVENTS_SHOWN)
     ).all()
     events = [schemas.LinkedEvent(**schemas.EventOut.model_validate(e).model_dump(), role=role) for e, role in rows]
     members = db.scalars(

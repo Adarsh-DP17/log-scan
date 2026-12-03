@@ -99,7 +99,8 @@ def detect_anomalies(events: list[Ev], p: AnalysisParams) -> tuple[list[Draft], 
         first, last = time_range(evs)
         drafts.append(Draft(
             kind="anomaly", detector="isolation_forest", detector_version="1.0.0",
-            title=f"Unusual activity for {user} on {host} ({start:%Y-%m-%d %H:%M} UTC)",
+            title=(f"Unusual activity for {user} on {host}" if user != "-" else f"Unusual activity on {host} (no user)")
+                  + f" ({start:%Y-%m-%d %H:%M} UTC)",
             severity="medium" if score >= 0.8 else "low",
             score=score,
             explanation={
