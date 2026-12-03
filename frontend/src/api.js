@@ -71,3 +71,23 @@ export async function login(username, password) {
   }
   return res.json();
 }
+
+// Download a file that needs the login token (a plain <a href> cannot send the Authorization header).
+export async function download(path, params) {
+  const token = tokenStore.get();
+  const res = await fetch(`/api${path}${query(params)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (res.status === 401 && token) onUnauthorized();
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).detail || res.statusText;
+    throw new ApiError(res.status, detail);
+  }
+  const blob = await res.blob();
+  const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") || "")?.[1] || "download";
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return { name, sha256: res.headers.get("X-Report-SHA256") };
+}
