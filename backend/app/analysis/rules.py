@@ -26,6 +26,20 @@ SENSITIVE_COMMANDS = [
 ]
 
 
+SUSPICIOUS_PROCESSES = [
+    # (pattern on command line / image, why, severity)
+    (r"vssadmin(\.exe)?\s+delete\s+shadows|wmic(\.exe)?\s+shadowcopy\s+delete", "deletes volume shadow copies (ransomware prep)", "critical"),
+    (r"bcdedit(\.exe)?\s+/set\s+.*recoveryenabled\s+no", "disables Windows recovery", "high"),
+    (r"wbadmin(\.exe)?\s+delete\s+(catalog|systemstatebackup)", "deletes backups", "high"),
+    (r"powershell(\.exe)?\b.*\s-(e|en|enc|encodedcommand)\s", "runs encoded (hidden) PowerShell", "high"),
+    (r"certutil(\.exe)?\b.*-urlcache", "downloads a file with certutil", "high"),
+    (r"\\(AppData\\Local\\Temp|Users\\Public)\\[^\\]+\.exe", "runs a program from a temp/public folder", "medium"),
+]
+OFFICE_APPS = re.compile(r"\\(WINWORD|EXCEL|POWERPNT|OUTLOOK)\.EXE$", re.I)
+SHELLS = re.compile(r"\\(cmd|powershell|pwsh|wscript|cscript|mshta)\.exe$", re.I)
+REMOVABLE = re.compile(r"^[D-Z]:\\", re.I)
+
+
 def _draft(rule_id: str, title: str, severity: str, logic: str, trigger: list[Ev], *,
            context: list[Ev] = (), details: dict | None = None, limitation: str | None = None) -> Draft:
     first, last = time_range([*trigger, *context])
@@ -189,6 +203,54 @@ def usb_device_connected(events: list[Ev], p: AnalysisParams) -> list[Draft]:
             for e in events if e.event_type == "device_connected"]
 
 
+def suspicious_process_execution(events: list[Ev], p: AnalysisParams) -> list[Draft]:
+    """Command lines used by ransomware and malware loaders; Office apps starting a shell."""
+    sev_rank = ["low", "medium", "high", "critical"]
+    out = []
+    for e in events:
+        if e.event_type != "process_creation":
+            continue
+        data = (e.extra or {}).get("data") or {}
+        cmd = data.get("CommandLine") or e.process or ""
+        parent = data.get("ParentImage") or ""
+        hits = [(why, sev) for pattern, why, sev in SUSPICIOUS_PROCESSES if re.search(pattern, cmd, re.I)]
+        if OFFICE_APPS.search(parent) and SHELLS.search(e.process or ""):
+            hits.append(("an Office application started a shell (typical of malicious macros)", "high"))
+        if hits:
+            severity = max((s for _, s in hits), key=sev_rank.index)
+            name = (e.process or "?").rsplit("\\", 1)[-1]
+            out.append(_draft(
+                "suspicious_process_execution", f"Suspicious process on {e.host or '?'}: {name}", severity,
+                "A process command line or parent/child pair matched a known-malicious pattern.", [e],
+                details={"command_line": cmd[:500], "parent": parent, "why": [w for w, _ in hits]}))
+    return out
+
+
+def removable_media_copy(events: list[Ev], p: AnalysisParams) -> list[Draft]:
+    """Files written to a removable drive soon after a device connects (PRD 7.1).
+    Needs corroboration on purpose: a device connection alone is only 'usb_device_connected'."""
+    window = timedelta(minutes=p.removable_copy_window_minutes)
+    devices = [e for e in events if e.event_type == "device_connected" and e.ts]
+    writes = [e for e in events if e.event_type == "file_create" and e.ts and e.file_path
+              and REMOVABLE.match(e.file_path)]
+    out = []
+    for d in devices:
+        copied = [w for w in writes if w.host == d.host and d.ts <= w.ts <= d.ts + window]
+        if len(copied) >= p.removable_copy_min_files:
+            exts = sorted({w.file_path.rsplit(".", 1)[-1].lower() for w in copied if "." in w.file_path})
+            users = sorted({w.user for w in copied if w.user})
+            out.append(_draft(
+                "removable_media_copy", f"{len(copied)} files written to removable drive on {d.host}", "high",
+                f"At least {p.removable_copy_min_files} files written to a non-system drive letter within "
+                f"{p.removable_copy_window_minutes} minutes of a device connecting.", copied, context=[d],
+                details={"files": len(copied), "users": users, "extensions": exts[:20],
+                         "device": ((d.extra or {}).get("data") or {}).get("DeviceDescription"),
+                         "examples": [w.file_path for w in copied[:5]]},
+                limitation="Drive letters are assumed to be removable when not C:. Confirm the device and "
+                           "whether the copy was authorised; it shows files were written, not why."))
+    return out
+
+
 RULES: list[tuple[Callable[[list[Ev], AnalysisParams], list[Draft]], str]] = [
     (brute_force, "Burst of failed logins from one source; critical if a success follows"),
     (sensitive_privileged_command, "sudo command touching password files, accounts, or shell tricks"),
@@ -198,6 +260,8 @@ RULES: list[tuple[Callable[[list[Ev], AnalysisParams], list[Draft]], str]] = [
     (file_activity_burst, "Many file operations by one process in a short time (ransomware indicator)"),
     (off_hours_login, "Successful login outside business hours"),
     (usb_device_connected, "USB or external device connected"),
+    (suspicious_process_execution, "Shadow-copy deletion, encoded PowerShell, recovery disabled, Office spawning a shell"),
+    (removable_media_copy, "Files written to a USB/removable drive right after it was connected"),
 ]
 
 

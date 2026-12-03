@@ -76,6 +76,13 @@ def _explain(x: np.ndarray, X: np.ndarray) -> list[dict]:
             for i in top if abs(z[i]) >= 1.0]
 
 
+def score_windows(X: np.ndarray, p: AnalysisParams) -> tuple[np.ndarray, np.ndarray]:
+    """Fit Isolation Forest; return (labels, scores) with -1 = flagged and higher score = more anomalous."""
+    model = IsolationForest(n_estimators=200, contamination=p.anomaly_contamination, random_state=42)
+    labels = model.fit_predict(X)
+    return labels, -model.score_samples(X)
+
+
 def detect_anomalies(events: list[Ev], p: AnalysisParams) -> tuple[list[Draft], dict]:
     if not p.anomaly_enabled:
         return [], {"status": "disabled"}
@@ -84,9 +91,7 @@ def detect_anomalies(events: list[Ev], p: AnalysisParams) -> tuple[list[Draft], 
         return [], {"status": "skipped", "reason": f"only {len(keys)} windows; need {p.anomaly_min_windows} "
                                                    "for a meaningful baseline", "windows": len(keys)}
 
-    model = IsolationForest(n_estimators=200, contamination=p.anomaly_contamination, random_state=42)
-    labels = model.fit_predict(X)
-    raw = -model.score_samples(X)  # higher = more anomalous
+    labels, raw = score_windows(X, p)
     span = raw.max() - raw.min()
     norm = (raw - raw.min()) / span if span > 0 else np.zeros_like(raw)
 
