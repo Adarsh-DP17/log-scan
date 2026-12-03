@@ -3,9 +3,10 @@ from pathlib import Path
 from .base import BaseParser, ParseError
 from .evtx_parser import EvtxParser
 from .syslog_parser import SyslogParser
+from .winjson_parser import WinJsonParser
 
 # Order matters: the first parser that accepts the file wins.
-PARSERS: list[type[BaseParser]] = [EvtxParser, SyslogParser]
+PARSERS: list[type[BaseParser]] = [EvtxParser, WinJsonParser, SyslogParser]
 
 
 def detect_parser(path: Path) -> BaseParser | None:
