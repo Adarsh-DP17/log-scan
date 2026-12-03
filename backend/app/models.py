@@ -121,3 +121,70 @@ class AuditLog(Base):
     client_ip: Mapped[str | None] = mapped_column(String(45))
     success: Mapped[bool] = mapped_column(Boolean, default=True)
     details: Mapped[dict | None] = mapped_column(JSON)
+
+
+# ---------- Phase 3: analysis engine ----------
+
+class AnalysisRun(Base):
+    """One execution of the analysis engine over a case. Findings belong to a run."""
+
+    __tablename__ = "analysis_runs"
+
+    run_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.case_id"), index=True)
+    started_by: Mapped[str | None] = mapped_column(ForeignKey("users.user_id"))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(20), default="pending")  # pending | running | completed | failed
+    engine_version: Mapped[str] = mapped_column(String(20))
+    params: Mapped[dict | None] = mapped_column(JSON)  # thresholds used, so results are reproducible
+    summary: Mapped[dict | None] = mapped_column(JSON)  # counts per kind/severity, skipped steps, notes
+    error: Mapped[str | None] = mapped_column(Text)
+
+
+class Finding(Base):
+    """Automated output for an investigator to review. Never a conclusion by itself (PRD 10.4, 18)."""
+
+    __tablename__ = "findings"
+
+    finding_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.run_id"), index=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("cases.case_id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20), index=True)  # rule | anomaly | correlation
+    detector: Mapped[str] = mapped_column(String(60))  # rule id, "isolation_forest" or "correlator"
+    detector_version: Mapped[str] = mapped_column(String(20))
+    title: Mapped[str] = mapped_column(String(300))
+    severity: Mapped[str] = mapped_column(String(20), index=True)  # info | low | medium | high | critical
+    score: Mapped[float | None] = mapped_column()  # anomaly score / correlation confidence, 0..1
+    confidence: Mapped[str | None] = mapped_column(String(10))  # correlation: high | medium | low
+    first_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_seen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    entities: Mapped[dict | None] = mapped_column(JSON)  # {"user": [...], "host": [...], "source_ip": [...]}
+    explanation: Mapped[dict] = mapped_column(JSON)  # why it fired: rule logic, thresholds, top features, basis
+    event_count: Mapped[int] = mapped_column(Integer, default=0)
+
+    # Investigator review: kept separate from the automated output above.
+    review_status: Mapped[str] = mapped_column(String(20), default="open", index=True)  # open | confirmed | dismissed
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.user_id"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    review_note: Mapped[str | None] = mapped_column(Text)
+
+
+class FindingEvent(Base):
+    """Links a finding to the source events behind it (PRD: every finding is traceable)."""
+
+    __tablename__ = "finding_events"
+
+    finding_id: Mapped[str] = mapped_column(ForeignKey("findings.finding_id"), primary_key=True)
+    event_id: Mapped[str] = mapped_column(ForeignKey("events.event_id"), primary_key=True, index=True)
+    role: Mapped[str | None] = mapped_column(String(30))  # e.g. "trigger", "context", "member"
+
+
+class FindingLink(Base):
+    """Members of a correlation finding: which findings it groups, and the basis for each link."""
+
+    __tablename__ = "finding_links"
+
+    correlation_id: Mapped[str] = mapped_column(ForeignKey("findings.finding_id"), primary_key=True)
+    member_id: Mapped[str] = mapped_column(ForeignKey("findings.finding_id"), primary_key=True)
+    position: Mapped[int] = mapped_column(Integer)  # chronological order within the chain

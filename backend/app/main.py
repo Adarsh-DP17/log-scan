@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from .config import settings
-from .routers import audit, auth, cases, events, evidence
+from .routers import analysis, audit, auth, cases, events, evidence
 
 log = logging.getLogger("logscan")
 
@@ -18,11 +18,12 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Log Scan API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="Log Scan API", version="0.3.0", lifespan=lifespan)
 app.include_router(auth.router)
 app.include_router(cases.router)
 app.include_router(evidence.router)
 app.include_router(events.router)
+app.include_router(analysis.router)
 app.include_router(audit.router)
 
 
