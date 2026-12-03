@@ -20,6 +20,8 @@ class AnalysisParams(BaseModel):
     brute_force_success_minutes: int = Field(15, ge=1, description="look for a success this long after the burst")
     file_burst_threshold: int = Field(50, ge=5, description="file events by one process/user inside the window")
     file_burst_window_seconds: int = Field(60, ge=5)
+    removable_copy_min_files: int = Field(5, ge=1, description="files written to a removable drive after a device connects")
+    removable_copy_window_minutes: int = Field(30, ge=1)
     business_hours_start: int = Field(7, ge=0, le=23, description="UTC hour")
     business_hours_end: int = Field(20, ge=1, le=24, description="UTC hour (exclusive)")
     anomaly_enabled: bool = True

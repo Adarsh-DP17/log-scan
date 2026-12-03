@@ -156,11 +156,11 @@ function EvidencePanel({ caseId, onChange }) {
           actions={can("investigator") && (
             <label className={`button primary ${uploading ? "disabled" : ""}`}>
               {uploading ? "Uploading…" : "Upload log file"}
-              <input ref={fileRef} type="file" accept=".evtx,.log,.txt" hidden onChange={upload} disabled={uploading} />
+              <input ref={fileRef} type="file" accept=".evtx,.log,.txt,.jsonl,.json" hidden onChange={upload} disabled={uploading} />
             </label>
           )}>
       <ErrorBox error={error || list.error} />
-      {list.data && !list.data.length && <Empty>No evidence yet. Supported: .evtx, .log, .txt</Empty>}
+      {list.data && !list.data.length && <Empty>No evidence yet. Supported: .evtx, .log, .txt (syslog), .jsonl / .json (Windows events)</Empty>}
       {list.data?.length > 0 && (
         <table className="table compact">
           <thead><tr><th>File</th><th>Status</th><th>Events</th><th>SHA-256</th><th /></tr></thead>

@@ -12,6 +12,7 @@ venv/
 evidence_store/
 *.evtx
 samples/*.log
+samples/*.jsonl
 
 # Frontend
 node_modules/

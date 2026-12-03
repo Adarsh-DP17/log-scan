@@ -1,0 +1,2154 @@
+{
+  "generated_at": "2026-12-03T14:08:25+00:00",
+  "engine_version": "1.0.0",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "results": [
+    {
+      "scenario": "ssh_bruteforce",
+      "seed": 1,
+      "lines": 232,
+      "malicious_lines": 31,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "syslog",
+        "version": "1.0.0",
+        "events": 231,
+        "parse_errors": 1,
+        "field_accuracy": 1.0,
+        "fields_checked": 1617,
+        "wrong_by_field": {},
+        "events_per_second": 12741.523591454517
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8786373047242613
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.5918367346938775,
+          "recall": 0.9354838709677419,
+          "f1": 0.7249999999999999,
+          "tp": 29,
+          "fp": 20,
+          "fn": 2
+        },
+        "anomaly_events": {
+          "precision": 0.7317073170731707,
+          "recall": 0.967741935483871,
+          "f1": 0.8333333333333334,
+          "tp": 30,
+          "fp": 11,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.5166666666666667,
+          "recall": 1.0,
+          "f1": 0.6813186813186815,
+          "tp": 31,
+          "fp": 29,
+          "fn": 0
+        },
+        "benign_events": 200
+      },
+      "anomaly_windows": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "windows": 73,
+        "malicious_windows": 3,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.6666666666666666,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 17,
+        "by_detector": {
+          "brute_force": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "brute_force_success": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "sensitive_privileged_command": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "account_created": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 7,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 4,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 1,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "account_created",
+          "brute_force",
+          "brute_force_success",
+          "correlator",
+          "isolation_forest",
+          "sensitive_privileged_command",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 6,
+        "total": 6,
+        "by_stage": {
+          "brute_force": true,
+          "initial_access": true,
+          "credential_access": true,
+          "persistence": true,
+          "device": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 6,
+        "stages_total": 6,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 10,
+        "benign_events_in_chain": 9,
+        "malicious_events_in_chain": 31
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.018129699979908764,
+        "analyze_seconds": 0.3789057999965735
+      }
+    },
+    {
+      "scenario": "ssh_bruteforce",
+      "seed": 2,
+      "lines": 230,
+      "malicious_lines": 31,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "syslog",
+        "version": "1.0.0",
+        "events": 229,
+        "parse_errors": 1,
+        "field_accuracy": 1.0,
+        "fields_checked": 1603,
+        "wrong_by_field": {},
+        "events_per_second": 27025.113389129736
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8860032176511147
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.6170212765957447,
+          "recall": 0.9354838709677419,
+          "f1": 0.7435897435897436,
+          "tp": 29,
+          "fp": 18,
+          "fn": 2
+        },
+        "anomaly_events": {
+          "precision": 0.6818181818181818,
+          "recall": 0.967741935483871,
+          "f1": 0.8,
+          "tp": 30,
+          "fp": 14,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.5081967213114754,
+          "recall": 1.0,
+          "f1": 0.673913043478261,
+          "tp": 31,
+          "fp": 30,
+          "fn": 0
+        },
+        "benign_events": 198
+      },
+      "anomaly_windows": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "windows": 72,
+        "malicious_windows": 3,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.6666666666666666,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 18,
+        "by_detector": {
+          "brute_force": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "brute_force_success": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "sensitive_privileged_command": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "account_created": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 7,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 4,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "account_created",
+          "brute_force",
+          "brute_force_success",
+          "correlator",
+          "isolation_forest",
+          "sensitive_privileged_command",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 6,
+        "total": 6,
+        "by_stage": {
+          "brute_force": true,
+          "initial_access": true,
+          "credential_access": true,
+          "persistence": true,
+          "device": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 6,
+        "stages_total": 6,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 9,
+        "benign_events_in_chain": 1,
+        "malicious_events_in_chain": 31
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.008473599969875067,
+        "analyze_seconds": 0.4260397999896668
+      }
+    },
+    {
+      "scenario": "ssh_bruteforce",
+      "seed": 3,
+      "lines": 227,
+      "malicious_lines": 31,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "syslog",
+        "version": "1.0.0",
+        "events": 226,
+        "parse_errors": 1,
+        "field_accuracy": 1.0,
+        "fields_checked": 1582,
+        "wrong_by_field": {},
+        "events_per_second": 20203.28433815546
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8841691248770894
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.6041666666666666,
+          "recall": 0.9354838709677419,
+          "f1": 0.7341772151898733,
+          "tp": 29,
+          "fp": 19,
+          "fn": 2
+        },
+        "anomaly_events": {
+          "precision": 0.6818181818181818,
+          "recall": 0.967741935483871,
+          "f1": 0.8,
+          "tp": 30,
+          "fp": 14,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "tp": 31,
+          "fp": 31,
+          "fn": 0
+        },
+        "benign_events": 195
+      },
+      "anomaly_windows": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "windows": 67,
+        "malicious_windows": 3,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.6666666666666666,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 17,
+        "by_detector": {
+          "brute_force": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "brute_force_success": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "sensitive_privileged_command": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "account_created": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 7,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 4,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 1,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "account_created",
+          "brute_force",
+          "brute_force_success",
+          "correlator",
+          "isolation_forest",
+          "sensitive_privileged_command",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 6,
+        "total": 6,
+        "by_stage": {
+          "brute_force": true,
+          "initial_access": true,
+          "credential_access": true,
+          "persistence": true,
+          "device": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 6,
+        "stages_total": 6,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 11,
+        "benign_events_in_chain": 13,
+        "malicious_events_in_chain": 31
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.011186300020199269,
+        "analyze_seconds": 0.3952383999712765
+      }
+    },
+    {
+      "scenario": "ssh_bruteforce",
+      "seed": 4,
+      "lines": 225,
+      "malicious_lines": 31,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "syslog",
+        "version": "1.0.0",
+        "events": 224,
+        "parse_errors": 1,
+        "field_accuracy": 1.0,
+        "fields_checked": 1568,
+        "wrong_by_field": {},
+        "events_per_second": 19320.671329839755
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8969811018577835
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.58,
+          "recall": 0.9354838709677419,
+          "f1": 0.7160493827160493,
+          "tp": 29,
+          "fp": 21,
+          "fn": 2
+        },
+        "anomaly_events": {
+          "precision": 0.7317073170731707,
+          "recall": 0.967741935483871,
+          "f1": 0.8333333333333334,
+          "tp": 30,
+          "fp": 11,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.49206349206349204,
+          "recall": 1.0,
+          "f1": 0.6595744680851063,
+          "tp": 31,
+          "fp": 32,
+          "fn": 0
+        },
+        "benign_events": 193
+      },
+      "anomaly_windows": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "windows": 71,
+        "malicious_windows": 3,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.6666666666666666,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 18,
+        "by_detector": {
+          "brute_force": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "brute_force_success": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "sensitive_privileged_command": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "account_created": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 7,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 4,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "account_created",
+          "brute_force",
+          "brute_force_success",
+          "correlator",
+          "isolation_forest",
+          "sensitive_privileged_command",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 6,
+        "total": 6,
+        "by_stage": {
+          "brute_force": true,
+          "initial_access": true,
+          "credential_access": true,
+          "persistence": true,
+          "device": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 6,
+        "stages_total": 6,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 10,
+        "benign_events_in_chain": 9,
+        "malicious_events_in_chain": 31
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.011593800038099289,
+        "analyze_seconds": 0.6821429000119679
+      }
+    },
+    {
+      "scenario": "ssh_bruteforce",
+      "seed": 5,
+      "lines": 230,
+      "malicious_lines": 31,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "syslog",
+        "version": "1.0.0",
+        "events": 229,
+        "parse_errors": 1,
+        "field_accuracy": 1.0,
+        "fields_checked": 1603,
+        "wrong_by_field": {},
+        "events_per_second": 20672.161173443576
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8907913889527311
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.6041666666666666,
+          "recall": 0.9354838709677419,
+          "f1": 0.7341772151898733,
+          "tp": 29,
+          "fp": 19,
+          "fn": 2
+        },
+        "anomaly_events": {
+          "precision": 0.6976744186046512,
+          "recall": 0.967741935483871,
+          "f1": 0.810810810810811,
+          "tp": 30,
+          "fp": 13,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.5081967213114754,
+          "recall": 1.0,
+          "f1": 0.673913043478261,
+          "tp": 31,
+          "fp": 30,
+          "fn": 0
+        },
+        "benign_events": 198
+      },
+      "anomaly_windows": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "windows": 63,
+        "malicious_windows": 3,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.6666666666666666,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 18,
+        "by_detector": {
+          "brute_force": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "brute_force_success": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "sensitive_privileged_command": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "account_created": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 7,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 4,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "account_created",
+          "brute_force",
+          "brute_force_success",
+          "correlator",
+          "isolation_forest",
+          "sensitive_privileged_command",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 6,
+        "total": 6,
+        "by_stage": {
+          "brute_force": true,
+          "initial_access": true,
+          "credential_access": true,
+          "persistence": true,
+          "device": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 6,
+        "stages_total": 6,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 9,
+        "benign_events_in_chain": 5,
+        "malicious_events_in_chain": 31
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.011077700008172542,
+        "analyze_seconds": 0.6685552999842912
+      }
+    },
+    {
+      "scenario": "ransomware",
+      "seed": 1,
+      "lines": 825,
+      "malicious_lines": 311,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 825,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 4762,
+        "wrong_by_field": {},
+        "events_per_second": 22206.430982498012
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.9472903795233892
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.98125,
+          "recall": 0.5048231511254019,
+          "f1": 0.6666666666666667,
+          "tp": 157,
+          "fp": 3,
+          "fn": 154
+        },
+        "anomaly_events": {
+          "precision": 0.8781869688385269,
+          "recall": 0.9967845659163987,
+          "f1": 0.9337349397590361,
+          "tp": 310,
+          "fp": 43,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.8785310734463276,
+          "recall": 1.0,
+          "f1": 0.9353383458646616,
+          "tp": 311,
+          "fp": 43,
+          "fn": 0
+        },
+        "benign_events": 514
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 199,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 24,
+        "by_detector": {
+          "audit_log_cleared": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "service_installed": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "file_activity_burst": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 3,
+            "with_malicious": 0
+          },
+          "suspicious_process_execution": {
+            "findings": 4,
+            "with_malicious": 4
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 4,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "audit_log_cleared",
+          "correlator",
+          "file_activity_burst",
+          "isolation_forest",
+          "service_installed",
+          "suspicious_process_execution"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 8,
+        "total": 8,
+        "by_stage": {
+          "initial_access": true,
+          "execution": true,
+          "command_and_control": true,
+          "payload": true,
+          "persistence": true,
+          "defense_evasion": true,
+          "impact": true,
+          "anti_forensics": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 8,
+        "stages_total": 8,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 8,
+        "benign_events_in_chain": 4,
+        "malicious_events_in_chain": 311
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.03715139999985695,
+        "analyze_seconds": 0.5004849000251852
+      }
+    },
+    {
+      "scenario": "ransomware",
+      "seed": 2,
+      "lines": 781,
+      "malicious_lines": 311,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 781,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 4511,
+        "wrong_by_field": {},
+        "events_per_second": 23582.413121541736
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.9520273154075971
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9874213836477987,
+          "recall": 0.5048231511254019,
+          "f1": 0.6680851063829787,
+          "tp": 157,
+          "fp": 2,
+          "fn": 154
+        },
+        "anomaly_events": {
+          "precision": 0.8757062146892656,
+          "recall": 0.9967845659163987,
+          "f1": 0.9323308270676692,
+          "tp": 310,
+          "fp": 44,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.8760563380281691,
+          "recall": 1.0,
+          "f1": 0.9339339339339339,
+          "tp": 311,
+          "fp": 44,
+          "fn": 0
+        },
+        "benign_events": 470
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 194,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 22,
+        "by_detector": {
+          "audit_log_cleared": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "service_installed": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "file_activity_burst": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 2,
+            "with_malicious": 0
+          },
+          "suspicious_process_execution": {
+            "findings": 4,
+            "with_malicious": 4
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 3,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "audit_log_cleared",
+          "correlator",
+          "file_activity_burst",
+          "isolation_forest",
+          "service_installed",
+          "suspicious_process_execution"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 8,
+        "total": 8,
+        "by_stage": {
+          "initial_access": true,
+          "execution": true,
+          "command_and_control": true,
+          "payload": true,
+          "persistence": true,
+          "defense_evasion": true,
+          "impact": true,
+          "anti_forensics": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 8,
+        "stages_total": 8,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 8,
+        "benign_events_in_chain": 5,
+        "malicious_events_in_chain": 311
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.0331179000204429,
+        "analyze_seconds": 1.055022699991241
+      }
+    },
+    {
+      "scenario": "ransomware",
+      "seed": 3,
+      "lines": 819,
+      "malicious_lines": 311,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 819,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 4718,
+        "wrong_by_field": {},
+        "events_per_second": 10206.383294974145
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.9367139244889856
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9691358024691358,
+          "recall": 0.5048231511254019,
+          "f1": 0.6638477801268499,
+          "tp": 157,
+          "fp": 5,
+          "fn": 154
+        },
+        "anomaly_events": {
+          "precision": 0.8908045977011494,
+          "recall": 0.9967845659163987,
+          "f1": 0.9408194233687405,
+          "tp": 310,
+          "fp": 38,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.886039886039886,
+          "recall": 1.0,
+          "f1": 0.9395770392749244,
+          "tp": 311,
+          "fp": 40,
+          "fn": 0
+        },
+        "benign_events": 508
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 194,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 28,
+        "by_detector": {
+          "audit_log_cleared": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "service_installed": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "file_activity_burst": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 5,
+            "with_malicious": 0
+          },
+          "suspicious_process_execution": {
+            "findings": 4,
+            "with_malicious": 4
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 6,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "audit_log_cleared",
+          "correlator",
+          "file_activity_burst",
+          "isolation_forest",
+          "service_installed",
+          "suspicious_process_execution"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 8,
+        "total": 8,
+        "by_stage": {
+          "initial_access": true,
+          "execution": true,
+          "command_and_control": true,
+          "payload": true,
+          "persistence": true,
+          "defense_evasion": true,
+          "impact": true,
+          "anti_forensics": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 8,
+        "stages_total": 8,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 8,
+        "benign_events_in_chain": 4,
+        "malicious_events_in_chain": 311
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.08024389995262027,
+        "analyze_seconds": 1.3894469999941066
+      }
+    },
+    {
+      "scenario": "ransomware",
+      "seed": 4,
+      "lines": 774,
+      "malicious_lines": 311,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 774,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 4460,
+        "wrong_by_field": {},
+        "events_per_second": 14024.355983670957
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.9506503404635117
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9936708860759493,
+          "recall": 0.5048231511254019,
+          "f1": 0.6695095948827292,
+          "tp": 157,
+          "fp": 1,
+          "fn": 154
+        },
+        "anomaly_events": {
+          "precision": 0.8707865168539326,
+          "recall": 0.9967845659163987,
+          "f1": 0.9295352323838081,
+          "tp": 310,
+          "fp": 46,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.8711484593837535,
+          "recall": 1.0,
+          "f1": 0.9311377245508982,
+          "tp": 311,
+          "fp": 46,
+          "fn": 0
+        },
+        "benign_events": 463
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 189,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 21,
+        "by_detector": {
+          "audit_log_cleared": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "service_installed": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "file_activity_burst": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 1,
+            "with_malicious": 0
+          },
+          "suspicious_process_execution": {
+            "findings": 4,
+            "with_malicious": 4
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 3,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "audit_log_cleared",
+          "correlator",
+          "file_activity_burst",
+          "isolation_forest",
+          "service_installed",
+          "suspicious_process_execution"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 8,
+        "total": 8,
+        "by_stage": {
+          "initial_access": true,
+          "execution": true,
+          "command_and_control": true,
+          "payload": true,
+          "persistence": true,
+          "defense_evasion": true,
+          "impact": true,
+          "anti_forensics": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 8,
+        "stages_total": 8,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 8,
+        "benign_events_in_chain": 5,
+        "malicious_events_in_chain": 311
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.05518970004050061,
+        "analyze_seconds": 1.583479399967473
+      }
+    },
+    {
+      "scenario": "ransomware",
+      "seed": 5,
+      "lines": 776,
+      "malicious_lines": 311,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 776,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 4469,
+        "wrong_by_field": {},
+        "events_per_second": 13042.08255858
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.9404256734286665
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9751552795031055,
+          "recall": 0.5048231511254019,
+          "f1": 0.6652542372881355,
+          "tp": 157,
+          "fp": 4,
+          "fn": 154
+        },
+        "anomaly_events": {
+          "precision": 0.9011627906976745,
+          "recall": 0.9967845659163987,
+          "f1": 0.9465648854961832,
+          "tp": 310,
+          "fp": 34,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.9014492753623189,
+          "recall": 1.0,
+          "f1": 0.9481707317073171,
+          "tp": 311,
+          "fp": 34,
+          "fn": 0
+        },
+        "benign_events": 465
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 192,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 26,
+        "by_detector": {
+          "audit_log_cleared": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "service_installed": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "file_activity_burst": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "off_hours_login": {
+            "findings": 4,
+            "with_malicious": 0
+          },
+          "suspicious_process_execution": {
+            "findings": 4,
+            "with_malicious": 4
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 5,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "audit_log_cleared",
+          "correlator",
+          "file_activity_burst",
+          "isolation_forest",
+          "service_installed",
+          "suspicious_process_execution"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 8,
+        "total": 8,
+        "by_stage": {
+          "initial_access": true,
+          "execution": true,
+          "command_and_control": true,
+          "payload": true,
+          "persistence": true,
+          "defense_evasion": true,
+          "impact": true,
+          "anti_forensics": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 8,
+        "stages_total": 8,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 9,
+        "benign_events_in_chain": 10,
+        "malicious_events_in_chain": 311
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.05949970002984628,
+        "analyze_seconds": 1.3525762999779545
+      }
+    },
+    {
+      "scenario": "insider_usb",
+      "seed": 1,
+      "lines": 663,
+      "malicious_lines": 95,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 663,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 3807,
+        "wrong_by_field": {},
+        "events_per_second": 8513.731118973616
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.790606644702966
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9411764705882353,
+          "recall": 0.5052631578947369,
+          "f1": 0.6575342465753425,
+          "tp": 48,
+          "fp": 3,
+          "fn": 47
+        },
+        "anomaly_events": {
+          "precision": 0.6985294117647058,
+          "recall": 1.0,
+          "f1": 0.8225108225108225,
+          "tp": 95,
+          "fp": 41,
+          "fn": 0
+        },
+        "combined": {
+          "precision": 0.6934306569343066,
+          "recall": 1.0,
+          "f1": 0.8189655172413793,
+          "tp": 95,
+          "fp": 42,
+          "fn": 0
+        },
+        "benign_events": 568
+      },
+      "anomaly_windows": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "windows": 196,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 1.0,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 19,
+        "by_detector": {
+          "off_hours_login": {
+            "findings": 3,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 2,
+            "with_malicious": 1
+          },
+          "removable_media_copy": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 3,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "correlator",
+          "isolation_forest",
+          "off_hours_login",
+          "removable_media_copy",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 5,
+        "total": 5,
+        "by_stage": {
+          "after_hours_logon": true,
+          "collection": true,
+          "device": true,
+          "exfiltration": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 5,
+        "stages_total": 5,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 5,
+        "benign_events_in_chain": 0,
+        "malicious_events_in_chain": 95
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.07787420001113787,
+        "analyze_seconds": 1.3734805999556556
+      }
+    },
+    {
+      "scenario": "insider_usb",
+      "seed": 2,
+      "lines": 678,
+      "malicious_lines": 95,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 678,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 3887,
+        "wrong_by_field": {},
+        "events_per_second": 13054.955975599325
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.7879591987904297
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9795918367346939,
+          "recall": 0.5052631578947369,
+          "f1": 0.6666666666666666,
+          "tp": 48,
+          "fp": 1,
+          "fn": 47
+        },
+        "anomaly_events": {
+          "precision": 0.6643356643356644,
+          "recall": 1.0,
+          "f1": 0.7983193277310925,
+          "tp": 95,
+          "fp": 48,
+          "fn": 0
+        },
+        "combined": {
+          "precision": 0.6597222222222222,
+          "recall": 1.0,
+          "f1": 0.7949790794979079,
+          "tp": 95,
+          "fp": 49,
+          "fn": 0
+        },
+        "benign_events": 583
+      },
+      "anomaly_windows": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "windows": 196,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 16,
+        "by_detector": {
+          "off_hours_login": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 2,
+            "with_malicious": 1
+          },
+          "removable_media_copy": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "correlator",
+          "isolation_forest",
+          "off_hours_login",
+          "removable_media_copy",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 5,
+        "total": 5,
+        "by_stage": {
+          "after_hours_logon": true,
+          "collection": true,
+          "device": true,
+          "exfiltration": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 5,
+        "stages_total": 5,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 5,
+        "benign_events_in_chain": 0,
+        "malicious_events_in_chain": 95
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.05193429999053478,
+        "analyze_seconds": 1.2768432999728248
+      }
+    },
+    {
+      "scenario": "insider_usb",
+      "seed": 3,
+      "lines": 669,
+      "malicious_lines": 95,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 669,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 3844,
+        "wrong_by_field": {},
+        "events_per_second": 10770.171938732128
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.8021266883273811
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9795918367346939,
+          "recall": 0.5052631578947369,
+          "f1": 0.6666666666666666,
+          "tp": 48,
+          "fp": 1,
+          "fn": 47
+        },
+        "anomaly_events": {
+          "precision": 0.6375838926174496,
+          "recall": 1.0,
+          "f1": 0.7786885245901639,
+          "tp": 95,
+          "fp": 54,
+          "fn": 0
+        },
+        "combined": {
+          "precision": 0.6333333333333333,
+          "recall": 1.0,
+          "f1": 0.7755102040816326,
+          "tp": 95,
+          "fp": 55,
+          "fn": 0
+        },
+        "benign_events": 574
+      },
+      "anomaly_windows": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "windows": 192,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 1.0,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 15,
+        "by_detector": {
+          "off_hours_login": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 2,
+            "with_malicious": 1
+          },
+          "removable_media_copy": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 1,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "correlator",
+          "isolation_forest",
+          "off_hours_login",
+          "removable_media_copy",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 5,
+        "total": 5,
+        "by_stage": {
+          "after_hours_logon": true,
+          "collection": true,
+          "device": true,
+          "exfiltration": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 5,
+        "stages_total": 5,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 5,
+        "benign_events_in_chain": 0,
+        "malicious_events_in_chain": 95
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.06211599998641759,
+        "analyze_seconds": 1.4391253999783657
+      }
+    },
+    {
+      "scenario": "insider_usb",
+      "seed": 4,
+      "lines": 666,
+      "malicious_lines": 95,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 666,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 3807,
+        "wrong_by_field": {},
+        "events_per_second": 10222.939905578389
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.7977962925331347
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.9056603773584906,
+          "recall": 0.5052631578947369,
+          "f1": 0.6486486486486487,
+          "tp": 48,
+          "fp": 5,
+          "fn": 47
+        },
+        "anomaly_events": {
+          "precision": 0.6482758620689655,
+          "recall": 0.9894736842105263,
+          "f1": 0.7833333333333332,
+          "tp": 94,
+          "fp": 51,
+          "fn": 1
+        },
+        "combined": {
+          "precision": 0.6375838926174496,
+          "recall": 1.0,
+          "f1": 0.7786885245901639,
+          "tp": 95,
+          "fp": 54,
+          "fn": 0
+        },
+        "benign_events": 571
+      },
+      "anomaly_windows": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "tp": 1,
+        "fp": 9,
+        "fn": 1,
+        "windows": 201,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 19,
+        "by_detector": {
+          "off_hours_login": {
+            "findings": 4,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 2,
+            "with_malicious": 1
+          },
+          "removable_media_copy": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 1
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "correlator",
+          "isolation_forest",
+          "off_hours_login",
+          "removable_media_copy",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 5,
+        "total": 5,
+        "by_stage": {
+          "after_hours_logon": true,
+          "collection": true,
+          "device": true,
+          "exfiltration": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 5,
+        "stages_total": 5,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 5,
+        "benign_events_in_chain": 3,
+        "malicious_events_in_chain": 95
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.06514760002028197,
+        "analyze_seconds": 1.3155081999721006
+      }
+    },
+    {
+      "scenario": "insider_usb",
+      "seed": 5,
+      "lines": 664,
+      "malicious_lines": 95,
+      "integrity": {
+        "unchanged_match": true,
+        "tamper_detected": true
+      },
+      "parser": {
+        "name": "winjson",
+        "version": "1.0.0",
+        "events": 664,
+        "parse_errors": 0,
+        "field_accuracy": 1.0,
+        "fields_checked": 3799,
+        "wrong_by_field": {},
+        "events_per_second": 16964.785292665758
+      },
+      "timeline": {
+        "ordering": 1.0,
+        "raw_file_order": 0.7916144214868523
+      },
+      "detection": {
+        "rules": {
+          "precision": 0.8888888888888888,
+          "recall": 0.5052631578947369,
+          "f1": 0.6442953020134229,
+          "tp": 48,
+          "fp": 6,
+          "fn": 47
+        },
+        "anomaly_events": {
+          "precision": 0.6985294117647058,
+          "recall": 1.0,
+          "f1": 0.8225108225108225,
+          "tp": 95,
+          "fp": 41,
+          "fn": 0
+        },
+        "combined": {
+          "precision": 0.6737588652482269,
+          "recall": 1.0,
+          "f1": 0.8050847457627118,
+          "tp": 95,
+          "fp": 46,
+          "fn": 0
+        },
+        "benign_events": 569
+      },
+      "anomaly_windows": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.33333333333333337,
+        "tp": 2,
+        "fp": 8,
+        "fn": 0,
+        "windows": 197,
+        "malicious_windows": 2,
+        "status": "completed",
+        "top1_malicious": true,
+        "precision_at_k": 0.5,
+        "best_malicious_rank": 1
+      },
+      "findings": {
+        "total": 21,
+        "by_detector": {
+          "off_hours_login": {
+            "findings": 6,
+            "with_malicious": 1
+          },
+          "usb_device_connected": {
+            "findings": 2,
+            "with_malicious": 1
+          },
+          "removable_media_copy": {
+            "findings": 1,
+            "with_malicious": 1
+          },
+          "isolation_forest": {
+            "findings": 10,
+            "with_malicious": 2
+          },
+          "correlator": {
+            "findings": 2,
+            "with_malicious": 1
+          }
+        },
+        "expected_detectors_fired": [
+          "correlator",
+          "isolation_forest",
+          "off_hours_login",
+          "removable_media_copy",
+          "usb_device_connected"
+        ],
+        "expected_detectors_missing": []
+      },
+      "stages": {
+        "detected": 5,
+        "total": 5,
+        "by_stage": {
+          "after_hours_logon": true,
+          "collection": true,
+          "device": true,
+          "exfiltration": true,
+          "exit": true
+        }
+      },
+      "reconstruction": {
+        "chain_found": true,
+        "stages_in_chain": 5,
+        "stages_total": 5,
+        "order_correct": true,
+        "confidence": "medium",
+        "members": 5,
+        "benign_events_in_chain": 0,
+        "malicious_events_in_chain": 95
+      },
+      "traceability": 1.0,
+      "performance": {
+        "parse_seconds": 0.03913990000728518,
+        "analyze_seconds": 1.2572503000264987
+      }
+    }
+  ],
+  "contamination_sweep": [
+    {
+      "contamination": 0.02,
+      "scenario": "ssh_bruteforce",
+      "precision": [
+        1.0,
+        0.0
+      ],
+      "recall": [
+        0.6666666666666666,
+        0.0
+      ],
+      "f1": [
+        0.8,
+        0.0
+      ]
+    },
+    {
+      "contamination": 0.02,
+      "scenario": "ransomware",
+      "precision": [
+        0.26666666666666666,
+        0.033333333333333326
+      ],
+      "recall": [
+        0.5,
+        0.0
+      ],
+      "f1": [
+        0.3466666666666667,
+        0.026666666666666682
+      ]
+    },
+    {
+      "contamination": 0.02,
+      "scenario": "insider_usb",
+      "precision": [
+        0.4,
+        0.1224744871391589
+      ],
+      "recall": [
+        0.8,
+        0.2449489742783178
+      ],
+      "f1": [
+        0.5333333333333333,
+        0.1632993161855452
+      ]
+    },
+    {
+      "contamination": 0.05,
+      "scenario": "ssh_bruteforce",
+      "precision": [
+        0.5,
+        0.0
+      ],
+      "recall": [
+        0.6666666666666666,
+        0.0
+      ],
+      "f1": [
+        0.5714285714285715,
+        0.0
+      ]
+    },
+    {
+      "contamination": 0.05,
+      "scenario": "ransomware",
+      "precision": [
+        0.1,
+        0.0
+      ],
+      "recall": [
+        0.5,
+        0.0
+      ],
+      "f1": [
+        0.16666666666666669,
+        0.0
+      ]
+    },
+    {
+      "contamination": 0.05,
+      "scenario": "insider_usb",
+      "precision": [
+        0.18000000000000002,
+        0.04
+      ],
+      "recall": [
+        0.9,
+        0.2
+      ],
+      "f1": [
+        0.30000000000000004,
+        0.06666666666666668
+      ]
+    },
+    {
+      "contamination": 0.1,
+      "scenario": "ssh_bruteforce",
+      "precision": [
+        0.28095238095238095,
+        0.03067642553982172
+      ],
+      "recall": [
+        0.6666666666666666,
+        0.0
+      ],
+      "f1": [
+        0.39434343434343433,
+        0.02986621189911325
+      ]
+    },
+    {
+      "contamination": 0.1,
+      "scenario": "ransomware",
+      "precision": [
+        0.05216374269005848,
+        0.002064252935055295
+      ],
+      "recall": [
+        0.5,
+        0.0
+      ],
+      "f1": [
+        0.09445887445887446,
+        0.00337995173955725
+      ]
+    },
+    {
+      "contamination": 0.1,
+      "scenario": "insider_usb",
+      "precision": [
+        0.1,
+        0.0
+      ],
+      "recall": [
+        1.0,
+        0.0
+      ],
+      "f1": [
+        0.18181818181818182,
+        0.0
+      ]
+    }
+  ]
+}
