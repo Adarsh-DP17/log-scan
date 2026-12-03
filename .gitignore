@@ -13,6 +13,10 @@ evidence_store/
 *.evtx
 samples/*.log
 
+# Frontend
+node_modules/
+frontend/dist/
+
 # Editors / OS
 .vscode/
 .idea/
