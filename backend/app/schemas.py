@@ -138,3 +138,65 @@ class ProcessingStepOut(BaseModel):
     at: datetime
     actor_id: str | None
     details: dict | None
+
+
+# ---------- Phase 3: analysis ----------
+
+class AnalysisRunOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    run_id: str
+    case_id: str
+    started_by: str | None
+    started_at: datetime
+    finished_at: datetime | None
+    status: str
+    engine_version: str
+    params: dict | None
+    summary: dict | None
+    error: str | None
+
+
+class FindingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    finding_id: str
+    run_id: str
+    case_id: str
+    kind: str
+    detector: str
+    detector_version: str
+    title: str
+    severity: str
+    score: float | None
+    confidence: str | None
+    first_seen: datetime | None
+    last_seen: datetime | None
+    entities: dict | None
+    event_count: int
+    review_status: str
+    reviewed_by: str | None
+    reviewed_at: datetime | None
+    review_note: str | None
+
+
+class FindingPage(BaseModel):
+    run_id: str | None
+    total: int
+    limit: int
+    offset: int
+    items: list[FindingOut]
+
+
+class LinkedEvent(EventOut):
+    role: str | None
+
+
+class FindingDetail(FindingOut):
+    explanation: dict
+    events: list[LinkedEvent]
+    events_shown: int
+    members: list[FindingOut]  # correlation: the findings it groups, in order
+
+
+class ReviewIn(BaseModel):
+    status: Literal["open", "confirmed", "dismissed"]
+    note: str | None = Field(None, max_length=4000)
