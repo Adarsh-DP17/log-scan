@@ -5,6 +5,9 @@ AI-assisted log investigation and digital forensics platform.
 - **Phase 1 (Foundations), done:** cases, evidence upload with SHA-256, EVTX/syslog parsing into a common event schema, search.
 - **Phase 2 (Evidence and storage), done:** Alembic migrations, JWT login with roles, append-only audit trail, per-file processing history (provenance), background parsing.
 - **Phase 3 (Analysis engine), done:** 8 detection rules, Isolation Forest anomaly scoring with per-feature explanations, correlation of findings into chains with confidence and basis, investigator review of findings.
+- **Phase 4 (Dashboard), done:** React + Plotly web app: case overview with charts, evidence upload/verify/provenance, event search with filters, interactive timeline with finding overlays, findings review, audit trail, user admin.
+
+![Timeline zoomed to the brute-force incident](docs/screenshots/timeline.png)
 
 ## Quick start (Docker)
 
@@ -13,7 +16,20 @@ docker compose up --build -d
 docker compose exec api python -m app.cli create-user --username admin --role admin
 ```
 
-Open http://localhost:8000/docs, click **Authorize**, and log in.
+- **Dashboard:** http://localhost:8080
+- **API docs:** http://localhost:8000/docs (click **Authorize** to log in)
+
+Screenshots: [timeline](docs/screenshots/timeline.png) · [correlated finding](docs/screenshots/correlation.png) · [event search](docs/screenshots/events.png)
+
+## Dashboard development
+
+```bash
+# API running on :8000 (Docker or uvicorn), then:
+cd frontend
+npm install
+npm run dev          # http://localhost:5173, live reload; /api is proxied to :8000
+npm run build        # production build into frontend/dist
+```
 
 ## Quick start (local Python)
 
@@ -60,6 +76,8 @@ There is no public sign-up. The first admin is created with the CLI; after that,
 | GET | `/cases/{id}/findings` | analyst | Findings of the latest run; filter `kind`, `severity`, `min_severity`, `detector`, `review_status`, `run_id` |
 | GET | `/findings/{id}` | analyst | Explanation, linked source events (with role), correlation members |
 | PATCH | `/findings/{id}/review` | investigator | `open` / `confirmed` / `dismissed` + note (audited) |
+| GET | `/cases/{id}/summary` | analyst | Overview data: counts, histogram, top users/IPs/hosts, finding counts |
+| GET | `/cases/{id}/timeline` | analyst | Compact events (up to 5000) + latest findings for plotting |
 | GET | `/cases/{id}/audit` | investigator | Audit trail for one case |
 | GET | `/audit` | admin | Full audit log; filter by `user_id`, `action`, `success`, `start`, `end` |
 
@@ -93,6 +111,11 @@ cd backend && pytest -q          # SQLite; builds the schema through the real mi
 ## Layout
 
 ```
+frontend/
+  src/api.js, auth.jsx, useApi.js, format.js   API client, login state, data loading, UTC formatting
+  src/components/    ui (badges, drawer, pager…), Plot (lazy Plotly), EventDetail, FindingDetail
+  src/pages/         Login, Cases, CaseLayout, Overview, Events, Timeline, Findings, Audit, Users
+  Dockerfile, nginx.conf   static build served by nginx, /api proxied to the API container
 backend/
   alembic.ini, migrations/   schema migrations (0001 Phase 1, 0002 Phase 2, 0003 Phase 3)
   app/
@@ -106,6 +129,6 @@ backend/
     parsers/           evtx, syslog
     services/          ingest (background), audit, provenance
     analysis/          base, rules, anomaly, correlate, runner
-    routers/           auth, cases, evidence, events, analysis, audit
+    routers/           auth, cases, evidence, events, analysis, dashboard, audit
 samples/             synthetic data generator
 ```
